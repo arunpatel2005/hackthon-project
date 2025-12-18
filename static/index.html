@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>AI Flashcard Generator</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="header">
+        <h1>AI Flashcard Generator</h1>
+        <p>Create and manage study flashcards with a clean FastAPI + MongoDB backend.</p>
+      </header>
+
+      <main class="main">
+        <section class="card">
+          <h2>Create Flashcard</h2>
+          <form id="flashcard-form">
+            <div class="field">
+              <label for="topic">Topic</label>
+              <input
+                id="topic"
+                name="topic"
+                required
+                placeholder="Python, Math, History..."
+              />
+            </div>
+            <div class="field">
+              <label for="question">Question (Front)</label>
+              <textarea
+                id="question"
+                name="question"
+                rows="2"
+                required
+                placeholder="What is a variable in Python?"
+              ></textarea>
+            </div>
+            <div class="field">
+              <label for="answer">Answer (Back)</label>
+              <textarea
+                id="answer"
+                name="answer"
+                rows="3"
+                required
+                placeholder="A named reference that points to a value stored in memory."
+              ></textarea>
+            </div>
+            <div class="field">
+              <label for="tags">Tags (optional)</label>
+              <input
+                id="tags"
+                name="tags"
+                placeholder="comma,separated,tags"
+              />
+            </div>
+            <button type="submit" class="btn primary">Save Flashcard</button>
+            <div id="form-status" class="status"></div>
+          </form>
+        </section>
+
+        <section class="card">
+          <div class="list-header">
+            <h2>Your Flashcards</h2>
+            <button id="refresh-btn" class="btn ghost">Refresh</button>
+          </div>
+          <div id="list-status" class="status"></div>
+          <ul id="flashcard-list" class="flashcard-list"></ul>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <span>AI Flashcard Generator • FastAPI • MongoDB • Vanilla JS</span>
+      </footer>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+  </html>
+
+
